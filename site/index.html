@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rapidfire: a parallel dialer for outbound sales teams</title>
+  <meta name="description" content="Rapidfire dials several people at once and connects your rep to the first who answers. Voicemail drop, notes to your CRM, team stats, calling hours, a do-not-call list and a cap on abandoned calls. Uses your own Twilio account. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0D0D1F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Rapidfire" width="200" height="49">
+    <nav><a href="app/">Try the demo</a><a href="https://github.com/amancollective/rapidfire#install-it">Install</a><a href="https://github.com/amancollective/rapidfire">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>More conversations per hour. <em>Less ringing.</em></h1>
+      <p>Most calls ring out or go to voicemail, so a rep can spend an hour dialing for a handful of conversations. Rapidfire dials several people at once and connects your rep to the first person who answers. The other lines are hung up.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/rapidfire#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Rapidfire's calling screen for Alex Kim at a made-up company. Three lines were dialed: one was busy, one was hung up because someone else answered first, and Priya Nair at Lumen Dental picked up. Her call has been going for 1 minute 12 seconds, with notes, buttons to leave a voicemail or hang up, and choices for what happened.">
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>Parallel dialing</b>One to five lines at once, set per session, from your own Twilio number. Your rep's phone rings first, then they stay on the line.</li>
+        <li><b>Voicemail drop</b>When voicemail answers, one click leaves your saved message and dials the next people.</li>
+        <li><b>Notes to your CRM</b>Each call's outcome and notes go to a webhook, for HubSpot, Salesforce or Pipedrive through Zapier, Make or your own code.</li>
+        <li><b>Team stats</b>Dials, conversations, meetings and talk time for each rep.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Run Rapidfire</b> on your own server, with Docker or on Render, and add your Twilio account.</li>
+        <li><b>Load a call list</b> exported from your CRM, and send each rep their own sign-in link.</li>
+        <li><b>Start a session and talk</b> to whoever answers. Save what happened, and the next lines are already dialing.</li>
+      </ol>
+<pre>docker run -d -p 8080:8080 -v rapidfire-data:/data \
+  -e RAPIDFIRE_PASSWORD='choose-a-long-password' \
+  -e RAPIDFIRE_PUBLIC_URL='https://dial.yourcompany.com' \
+  rapidfire</pre>
+    </section>
+    <section class="card">
+      <h2>Built to stay inside the rules</h2>
+      <p>Rapidfire calls people only inside your calling hours, in their own time zone, never calls a number on your do-not-call list, and lets a phone ring for at least 15 seconds. When two people answer at once, the second hears your company's name, your callback number and that they can press 9 to stop calls. Once a list has 10 answered calls in the last 30 days, if 3 percent or more of them ended that way (or the lower limit you set), that list is dialed one line at a time until it's back under. Calling rules differ by country and state, and Rapidfire doesn't check national do-not-call registries or decide what's allowed where you are, so check your own rules before you call.</p>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Rapidfire is made by Aman Dudeja. To get it set up for your sales team, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Rapidfire is open source under the GNU AGPL, version 3. The demo's company, people and calls are made up. Twilio is a trademark of its owner, and HubSpot, Salesforce, Pipedrive, Zapier and Make belong to theirs; Rapidfire isn't made by any of them or connected with them. Nothing here is legal advice.</footer>
+</body>
+</html>

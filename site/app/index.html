@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://api.twilio.com; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0D0D1F">
+<title>Rapidfire</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with a made-up company, its reps and a call list, all in this tab. Nobody is called: a pretend phone line answers the way people do. <a href="../">About Rapidfire</a></div>
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Rapidfire" width="230" height="56">
+  <form id="login-form">
+    <label>Owner password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="hint">Reps sign in with the link the owner sends them.</p>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Rapidfire" width="170" height="41"></a>
+    <a href="#/call" data-nav="call">Call</a>
+    <a href="#/lists" data-nav="lists">Call lists</a>
+    <a href="#/calls" data-nav="calls">Calls</a>
+    <a href="#/team" data-nav="team">Team</a>
+    <a href="#/dnc" data-nav="dnc" data-admin>Do not call</a>
+    <a href="#/settings" data-nav="settings" data-admin>Settings</a>
+    <a href="#/logs" data-nav="logs" data-admin>Logs</a>
+    <p class="care">The first person to answer gets the rep. Anyone else who answers hears your company's name, your number and how to opt out.</p>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
